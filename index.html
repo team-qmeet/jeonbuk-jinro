@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qmeet 전북진로</title>
+    <meta property="og:title" content="Qmeet 전북진로">
+    <meta property="og:description" content="전북특별자치도 22개 학과 정보를 일러스트와 함께 쉽고 재미있게 알아보세요!">
+    <meta property="og:type" content="website">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --mint-50: #f0fdfa;
+            --mint-100: #ccfbf1;
+            --mint-200: #99f6e4;
+            --mint-300: #5eead4;
+            --mint-400: #2dd4bf;
+            --mint-500: #14b8a6;
+            --mint-600: #0d9488;
+            --mint-700: #0f766e;
+            --mint-800: #115e59;
+            --mint-900: #134e4a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --purple-500: #a855f7;
+            --blue-500: #3b82f6;
+            --orange-500: #f97316;
+            --pink-500: #ec4899;
+            --green-500: #22c55e;
+            --yellow-500: #eab308;
+            
+            --bg-primary: #ffffff;
+            --bg-secondary: var(--gray-50);
+            --bg-tertiary: var(--mint-50);
+            --text-primary: var(--gray-800);
+            --text-secondary: var(--gray-500);
+            --text-tertiary: var(--gray-400);
+            --border-color: var(--mint-100);
+            --card-bg: #ffffff;
+            --header-bg: rgba(255, 255, 255, 0.85);
+            --modal-bg: #ffffff;
+            --footer-bg: var(--gray-800);
+            --footer-text: var(--gray-400);
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-tertiary: #64748b;
+            --border-color: #334155;
+            --card-bg: #1e293b;
+            --header-bg: rgba(15, 23, 42, 0.9);
+            --modal-bg: #1e293b;
+            --footer-bg: #0f172a;
+            --footer-text: #64748b;
+            --gray-100: #1e293b;
+            --gray-200: #334155;
+            --mint-50: #134e4a;
+            --mint-100: #115e59;
+        }
+        
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(180deg, var(--bg-tertiary) 0%, var(--bg-primary) 50%, var(--bg-tertiary) 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--header-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--mint-400) 0%, var(--mint-600) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
+        }
+        
+        .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--mint-500) 0%, var(--mint-700) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .nav-btn {
+            padding: 0.625rem 1.25rem;
+            border: 2px solid transparent;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: transparent;
+            color: var(--text-secondary);
+        }
+        
+        .nav-btn:hover { color: var(--mint-500); }
+        
+        .nav-btn.active {
+            background: var(--mint-100);
+            color: var(--mint-700);
+        }
+        
+        .nav-btn.quiz-btn {
+            background: linear-gradient(135deg, var(--purple-500) 0%, var(--pink-500) 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+        }
+        
+        .nav-btn.quiz-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(168, 85, 247, 0.4);
+        }
+        
+        .theme-toggle {
+            width: 44px;
+            height: 44px;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            background: var(--card-bg);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+        
+        .theme-toggle:hover {
+            border-color: var(--mint-400);
+            color: var(--mint-500);
+            transform: rotate(15deg);
+        }
+        
+        .theme-toggle .sun-icon { display: none; }
+        .theme-toggle .moon-icon { display: block; }
+        [data-theme="dark"] .theme-toggle .sun-icon { display: block; }
+        [data-theme="dark"] .theme-toggle .moon-icon { display: none; }
+        
+        .search-container { flex: 1; max-width: 400px; }
+        .search-box { position: relative; }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: var(--card-bg);
+            color: var(--text-primary);
+        }
+        
+        .search-input::placeholder { color: var(--text-tertiary); }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--mint-400);
+            box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--mint-500);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-map {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: 500px;
+            height: 560px;
+            color: var(--mint-500);
+            opacity: 0;
+            pointer-events: none;
+            animation: mapAppear 1.2s ease-out forwards, floatMap 6s ease-in-out 1.2s infinite;
+        }
+        
+        @keyframes mapAppear {
+            0% { 
+                opacity: 0; 
+                transform: translate(-50%, -50%) scale(0.6);
+            }
+            100% { 
+                opacity: 0.6; 
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+        
+        @keyframes floatMap {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -52%) scale(1.02); }
+        }
+        
+        .animate-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: textAppear 0.8s ease-out forwards;
+            animation-delay: var(--delay, 0s);
+        }
+        
+        @keyframes textAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-map .city-label {
+            font-size: 10px;
+            font-weight: 600;
+            fill: var(--mint-600);
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        
+        .hero-map .city-label.main {
+            font-size: 12px;
+            font-weight: 700;
+            fill: var(--mint-700);
+        }
+        
+        [data-theme="dark"] .hero-map {
+            animation: mapAppearDark 1.2s ease-out forwards, floatMap 6s ease-in-out 1.2s infinite;
+        }
+        
+        @keyframes mapAppearDark {
+            0% { 
+                opacity: 0; 
+                transform: translate(-50%, -50%) scale(0.6);
+            }
+            100% { 
+                opacity: 0.4; 
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+        
+        [data-theme="dark"] .hero-map .city-label {
+            fill: var(--mint-400);
+        }
+        
+        [data-theme="dark"] .hero-map .city-label.main {
+            fill: var(--mint-300);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, var(--mint-100) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+            opacity: 0.5;
+        }
+        
+        [data-theme="dark"] .hero::before { opacity: 0.2; }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--mint-100) 0%, var(--mint-200) 100%);
+            color: var(--mint-700);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero-title span {
+            background: linear-gradient(135deg, var(--mint-500) 0%, var(--mint-700) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--purple-500) 0%, var(--pink-500) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.5);
+        }
+        
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--mint-400);
+            color: var(--mint-600);
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .filter-section {
+            padding: 0 2rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .category-scroll {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding: 0.5rem;
+            scrollbar-width: none;
+        }
+        
+        .category-scroll::-webkit-scrollbar { display: none; }
+        
+        .category-btn {
+            flex-shrink: 0;
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            background: var(--card-bg);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .category-btn:hover {
+            border-color: var(--mint-400);
+            color: var(--mint-500);
+            transform: translateY(-2px);
+        }
+        
+        .category-btn.active {
+            background: linear-gradient(135deg, var(--mint-400) 0%, var(--mint-600) 100%);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
+        }
+        
+        .cards-section {
+            padding: 0 2rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-bottom: 120px;
+        }
+        
+        .cards-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .cards-count {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+        
+        .cards-count strong {
+            color: var(--mint-600);
+            font-weight: 700;
+        }
+        
+        .compare-hint {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border-radius: 50px;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: cardAppear 0.5s ease forwards;
+            position: relative;
+        }
+        
+        .card:nth-child(1) { animation-delay: 0.05s; }
+        .card:nth-child(2) { animation-delay: 0.1s; }
+        .card:nth-child(3) { animation-delay: 0.15s; }
+        .card:nth-child(4) { animation-delay: 0.2s; }
+        .card:nth-child(5) { animation-delay: 0.25s; }
+        .card:nth-child(6) { animation-delay: 0.3s; }
+        .card:nth-child(7) { animation-delay: 0.35s; }
+        .card:nth-child(8) { animation-delay: 0.4s; }
+        .card:nth-child(9) { animation-delay: 0.45s; }
+        .card:nth-child(10) { animation-delay: 0.5s; }
+        .card:nth-child(n+11) { animation-delay: 0.55s; }
+        
+        @keyframes cardAppear {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(20, 184, 166, 0.15);
+            border-color: var(--mint-300);
+        }
+        
+        .card.hidden { display: none; }
+        
+        .card.selected-for-compare {
+            border: 3px solid var(--mint-500);
+            box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.2);
+        }
+        
+        .card-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.6s ease;
+        }
+        
+        .card:hover .card-image { transform: scale(1.05); }
+        
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(15, 118, 110, 0.9) 100%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .card:hover .card-overlay { opacity: 1; }
+        
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .card-action-btn {
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .card-action-btn:hover { background: rgba(255, 255, 255, 0.3); }
+        .card-action-btn.compare-btn.active { background: var(--mint-500); }
+        
+        .compare-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            background: var(--mint-500);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            z-index: 5;
+            box-shadow: 0 2px 8px rgba(20, 184, 166, 0.4);
+        }
+        
+        .card.selected-for-compare .compare-badge { display: flex; }
+        
+        .video-available-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: rgba(239, 68, 68, 0.9);
+            color: white;
+            padding: 0.35rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            z-index: 5;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+        }
+        
+        .video-available-badge svg {
+            width: 12px;
+            height: 12px;
+        }
+        
+        .card-content { padding: 1.25rem; }
+        
+        .card-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--mint-100);
+            color: var(--mint-700);
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 50px;
+            margin-bottom: 0.75rem;
+        }
+        
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card-title-icon {
+            font-size: 1.1rem;
+        }
+        
+        .card-subtitle {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        
+        .card-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+        .compare-bar {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            z-index: 200;
+            transition: bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 90%;
+        }
+        
+        .compare-bar.active { bottom: 24px; }
+        
+        .compare-bar-items { display: flex; gap: 0.75rem; }
+        
+        .compare-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+        
+        .compare-bar-item img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .compare-bar-item-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            max-width: 80px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .compare-bar-item-remove {
+            width: 20px;
+            height: 20px;
+            border: none;
+            background: var(--gray-300);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-600);
+            transition: all 0.2s ease;
+        }
+        
+        .compare-bar-item-remove:hover {
+            background: var(--pink-500);
+            color: white;
+        }
+        
+        .compare-bar-placeholder {
+            width: 100px;
+            height: 52px;
+            border: 2px dashed var(--gray-300);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-tertiary);
+            font-size: 0.8rem;
+        }
+        
+        .compare-bar-btn {
+            padding: 0.875rem 1.5rem;
+            background: linear-gradient(135deg, var(--mint-400) 0%, var(--mint-600) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        
+        .compare-bar-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.4);
+        }
+        
+        .compare-bar-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .compare-bar-clear {
+            padding: 0.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-tertiary);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .compare-bar-clear:hover {
+            background: var(--bg-secondary);
+            color: var(--pink-500);
+        }
+        
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        
+        .modal-backdrop.active { display: flex; }
+        
+        .modal-container {
+            background: var(--modal-bg);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 1100px;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            animation: slideUp 0.4s ease;
+            overflow: hidden;
+        }
+        
+        .modal-body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        @media (min-width: 900px) {
+            .modal-body {
+                flex-direction: row;
+            }
+            
+            .modal-body .modal-content {
+                flex: 1;
+                min-width: 0;
+            }
+            
+            .modal-body .modal-sidebar {
+                width: 320px;
+                flex-shrink: 0;
+                border-left: 1px solid var(--border-color);
+                border-top: none;
+                overflow-y: auto;
+            }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .scroll-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--mint-400), var(--mint-600));
+            z-index: 20;
+            transition: width 0.1s ease;
+            border-radius: 0 3px 3px 0;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: var(--card-bg);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .modal-close:hover {
+            color: var(--mint-600);
+            transform: scale(1.1);
+        }
+        
+        .modal-header {
+            padding: 1.5rem 2rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--modal-bg);
+        }
+        
+        .modal-category {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: linear-gradient(135deg, var(--mint-100) 0%, var(--mint-200) 100%);
+            color: var(--mint-700);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 50px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .modal-subtitle {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 0.5rem;
+            line-height: 1.4;
+        }
+        
+        .modal-content {
+            flex: 1;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        
+        .modal-image {
+            width: 100%;
+            display: block;
+        }
+        
+        .modal-media {
+            position: relative;
+        }
+        
+        .modal-video-container {
+            position: relative;
+            width: 100%;
+            background: #000;
+        }
+        
+        .modal-video {
+            width: 100%;
+            display: block;
+            max-height: 550px;
+            object-fit: contain;
+            background: #000;
+        }
+        
+        .video-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+        
+        .video-badge svg {
+            animation: pulse-dot 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .media-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--modal-bg);
+        }
+        
+        .media-tab {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            border: none;
+            background: transparent;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            position: relative;
+        }
+        
+        .media-tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+        }
+        
+        .media-tab.active {
+            color: var(--mint-600);
+        }
+        
+        .media-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--mint-400), var(--mint-600));
+            border-radius: 3px 3px 0 0;
+        }
+        
+        .media-content {
+            display: none;
+        }
+        
+        .media-content.active {
+            display: block;
+        }
+        
+        .modal-sidebar {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background: var(--modal-bg);
+            overflow-y: auto;
+        }
+        
+        @media (min-width: 900px) {
+            .modal-sidebar {
+                padding: 1.5rem;
+                border-top: none;
+            }
+        }
+        
+        .modal-section-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .modal-section-title:first-child {
+            margin-top: 0;
+        }
+        
+        .share-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (min-width: 900px) {
+            .share-buttons {
+                flex-direction: column;
+            }
+            
+            .share-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .share-btn.twitter {
+            background: #1DA1F2;
+            color: white;
+        }
+        
+        .share-btn.copy {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+        
+        [data-theme="dark"] .share-btn.copy {
+            background: var(--gray-700);
+            color: var(--gray-200);
+        }
+        
+        .related-departments {
+            display: flex;
+            gap: 0.75rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            scrollbar-width: none;
+        }
+        
+        @media (min-width: 900px) {
+            .related-departments {
+                flex-wrap: wrap;
+                overflow-x: visible;
+            }
+        }
+        
+        .related-departments::-webkit-scrollbar { display: none; }
+        
+        .related-card {
+            flex-shrink: 0;
+            width: 140px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+        
+        @media (min-width: 900px) {
+            .related-card {
+                width: calc(50% - 0.375rem);
+                flex-shrink: 1;
+            }
+        }
+        
+        .related-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--mint-400);
+        }
+        
+        .related-card-image {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            object-position: top;
+        }
+        
+        .related-card-info {
+            padding: 0.75rem;
+        }
+        
+        .related-card-category {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--mint-600);
+            margin-bottom: 0.25rem;
+        }
+        
+        .related-card-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .compare-modal {
+            max-width: 900px;
+            max-height: 90vh;
+        }
+        
+        .compare-container {
+            padding: 1.5rem;
+            overflow-y: auto;
+            max-height: calc(90vh - 60px);
+        }
+        
+        .compare-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .compare-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .compare-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .compare-column {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+        }
+        
+        .compare-column-header { position: relative; }
+        
+        .compare-column-image {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            object-position: top;
+        }
+        
+        .compare-column-info {
+            padding: 1rem;
+            text-align: center;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .compare-column-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--mint-100);
+            color: var(--mint-700);
+            font-size: 0.7rem;
+            font-weight: 600;
+            border-radius: 50px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .compare-column-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .compare-column-body { padding: 1rem; }
+        
+        .compare-item { margin-bottom: 1rem; }
+        .compare-item:last-child { margin-bottom: 0; }
+        
+        .compare-item-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--mint-600);
+            margin-bottom: 0.35rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .compare-item-value {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+        
+        .compare-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+        
+        .compare-tag {
+            padding: 0.25rem 0.6rem;
+            background: var(--mint-100);
+            color: var(--mint-700);
+            font-size: 0.75rem;
+            font-weight: 500;
+            border-radius: 50px;
+        }
+        
+        .compare-view-btn {
+            width: 100%;
+            padding: 0.875rem;
+            background: linear-gradient(135deg, var(--mint-400) 0%, var(--mint-600) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            margin-top: 1rem;
+        }
+        
+        .compare-view-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.4);
+        }
+        
+        .quiz-modal {
+            max-width: 600px;
+            max-height: 90vh;
+            padding: 0;
+        }
+        
+        .quiz-container {
+            padding: 2rem;
+            overflow-y: auto;
+            max-height: calc(90vh - 60px);
+        }
+        
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .quiz-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--purple-500) 0%, var(--pink-500) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 8px 24px rgba(168, 85, 247, 0.3);
+        }
+        
+        .quiz-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .quiz-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        
+        .quiz-progress { margin-bottom: 2rem; }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--purple-500), var(--pink-500));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .quiz-question { margin-bottom: 1.5rem; }
+        
+        .question-number {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: linear-gradient(135deg, var(--purple-500) 0%, var(--pink-500) 100%);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+        
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            font-size: 1rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            text-align: left;
+        }
+        
+        .option-btn:hover {
+            border-color: var(--purple-500);
+            background: rgba(168, 85, 247, 0.05);
+            transform: translateX(4px);
+        }
+        
+        .option-btn.selected {
+            border-color: var(--purple-500);
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+        }
+        
+        .option-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gray-100);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        
+        .option-btn.selected .option-icon {
+            background: linear-gradient(135deg, var(--purple-500) 0%, var(--pink-500) 100%);
+        }
+        
+        .option-text { flex: 1; }
+        
+        .quiz-nav {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .quiz-nav-btn {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .quiz-nav-btn.prev {
+            background: var(--gray-100);
+            border: none;
+            color: var(--text-secondary);
+        }
+        
+        .quiz-nav-btn.prev:hover { background: var(--gray-200); }
+        .quiz-nav-btn.prev:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        .quiz-nav-btn.next {
+            background: linear-gradient(135deg, var(--purple-500) 0%, var(--pink-500) 100%);
+            border: none;
+            color: white;
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+        }
+        
+        .quiz-nav-btn.next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(168, 85, 247, 0.4);
+        }
+        
+        .quiz-nav-btn.next:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .quiz-start {
+            text-align: center;
+            padding: 1rem 0;
+        }
+        
+        .quiz-start-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+        
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--mint-400) 0%, var(--mint-600) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .feature-text {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        
+        .quiz-start-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, var(--purple-500) 0%, var(--pink-500) 100%);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+        }
+        
+        .quiz-start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.5);
+        }
+        
+        .quiz-result { text-align: center; }
+        .result-header { margin-bottom: 2rem; }
+        
+        .result-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--mint-400) 0%, var(--mint-600) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 8px 24px rgba(20, 184, 166, 0.3);
+            animation: bounceIn 0.6s ease;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .result-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .result-type {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: linear-gradient(135deg, var(--mint-100) 0%, var(--mint-200) 100%);
+            color: var(--mint-700);
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+        
+        .result-description {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .recommended-section {
+            margin-top: 2rem;
+            text-align: left;
+        }
+        
+        .recommended-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .recommended-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .recommended-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .recommended-card:hover {
+            border-color: var(--mint-400);
+            transform: translateX(4px);
+        }
+        
+        .recommended-card-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            object-position: top;
+        }
+        
+        .recommended-card-info { flex: 1; }
+        
+        .recommended-card-category {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--mint-600);
+            margin-bottom: 0.25rem;
+        }
+        
+        .recommended-card-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .recommended-card-arrow { color: var(--mint-500); }
+        
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .result-btn {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .result-btn.retry {
+            background: var(--gray-100);
+            border: none;
+            color: var(--text-secondary);
+        }
+        
+        .result-btn.retry:hover { background: var(--gray-200); }
+        
+        .result-btn.share {
+            background: linear-gradient(135deg, var(--purple-500) 0%, var(--pink-500) 100%);
+            border: none;
+            color: white;
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+        }
+        
+        .result-btn.share:hover { transform: translateY(-2px); }
+        
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--gray-800);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        [data-theme="dark"] .toast {
+            background: var(--gray-100);
+            color: var(--text-primary);
+        }
+        
+        .footer {
+            background: var(--footer-bg);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--mint-400);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-text {
+            color: var(--footer-text);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-company {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-company p {
+            color: var(--footer-text);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-company a {
+            color: var(--mint-400);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-company a:hover {
+            color: var(--mint-300);
+            text-decoration: underline;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            display: none;
+        }
+        
+        .empty-state.active { display: block; }
+        
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--mint-100);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .empty-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .empty-text { color: var(--text-secondary); }
+        
+        .card-image.loading {
+            background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content { flex-wrap: wrap; }
+            .nav-links { order: 3; width: 100%; justify-content: center; margin-top: 0.5rem; }
+            .search-container { order: 2; max-width: 100%; width: 100%; margin-top: 1rem; }
+            .hero { padding: 2rem 1rem; }
+            .hero-cta { flex-direction: column; }
+            .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+            .cards-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+            .modal-container { 
+                max-height: 95vh; 
+                border-radius: 20px 20px 0 0; 
+                margin-top: auto;
+                max-width: 100%;
+            }
+            .modal-body {
+                flex-direction: column;
+            }
+            .modal-sidebar {
+                border-left: none;
+                border-top: 1px solid var(--border-color);
+                width: 100%;
+            }
+            .modal-backdrop { align-items: flex-end; padding: 0; }
+            .quiz-modal, .compare-modal { border-radius: 20px 20px 0 0; }
+            .quiz-container { padding: 1.5rem; }
+            .result-actions { flex-direction: column; }
+            .compare-bar {
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+            .compare-bar-items {
+                width: 100%;
+                justify-content: center;
+            }
+            .compare-grid { grid-template-columns: 1fr; }
+            .share-buttons { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a class="logo" onclick="showHome()">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                    </svg>
+                </div>
+                <span class="logo-text">Qmeet 전북진로</span>
+            </a>
+            <div class="nav-links">
+                <button class="nav-btn active" onclick="showHome()">학과 탐색</button>
+                <button class="nav-btn quiz-btn" onclick="openQuizModal()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    적성 테스트
+                </button>
+                <button class="theme-toggle" onclick="toggleTheme()" title="다크모드 전환">
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="search-container">
+                <div class="search-box">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <input type="text" class="search-input" id="searchInput" placeholder="학과명으로 검색하세요...">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <!-- 전북특별자치도 지도 일러스트 배경 -->
+        <svg class="hero-map" viewBox="0 0 400 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 전북 지도 외곽선 -->
+            <path class="map-outline" d="M80 80 L120 50 L180 40 L240 45 L300 60 L340 90 L360 140 L350 200 L370 260 L360 320 L340 360 L300 390 L240 410 L180 400 L120 380 L80 340 L60 280 L50 220 L55 160 L70 120 Z" 
+                  stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity="0.03"/>
+            <!-- 내부 지역 구분선 -->
+            <path class="map-inner" d="M150 100 L200 150 L180 220 L220 280 L180 340 M250 120 L280 180 L260 250 L300 300" 
+                  stroke="currentColor" stroke-width="1" stroke-dasharray="5,5" opacity="0.3"/>
+            <!-- 주요 도시 표시 -->
+            <g class="map-cities">
+                <!-- 전주 (도청소재지) -->
+                <circle cx="200" cy="200" r="12" fill="currentColor" opacity="0.2"/>
+                <circle cx="200" cy="200" r="6" fill="currentColor" opacity="0.5"/>
+                <text x="200" y="225" text-anchor="middle" class="city-label main">전주</text>
+                <!-- 군산 -->
+                <circle cx="120" cy="120" r="4" fill="currentColor" opacity="0.4"/>
+                <text x="120" y="140" text-anchor="middle" class="city-label">군산</text>
+                <!-- 익산 -->
+                <circle cx="160" cy="160" r="4" fill="currentColor" opacity="0.4"/>
+                <text x="160" y="180" text-anchor="middle" class="city-label">익산</text>
+                <!-- 정읍 -->
+                <circle cx="150" cy="280" r="4" fill="currentColor" opacity="0.4"/>
+                <text x="150" y="300" text-anchor="middle" class="city-label">정읍</text>
+                <!-- 남원 -->
+                <circle cx="280" cy="320" r="4" fill="currentColor" opacity="0.4"/>
+                <text x="280" y="340" text-anchor="middle" class="city-label">남원</text>
+                <!-- 김제 -->
+                <circle cx="130" cy="200" r="4" fill="currentColor" opacity="0.4"/>
+                <text x="130" y="220" text-anchor="middle" class="city-label">김제</text>
+                <!-- 완주 -->
+                <circle cx="240" cy="180" r="4" fill="currentColor" opacity="0.4"/>
+                <text x="240" y="200" text-anchor="middle" class="city-label">완주</text>
+                <!-- 진안 -->
+                <circle cx="300" cy="220" r="4" fill="currentColor" opacity="0.4"/>
+                <text x="300" y="240" text-anchor="middle" class="city-label">진안</text>
+                <!-- 무주 -->
+                <circle cx="320" cy="140" r="4" fill="currentColor" opacity="0.4"/>
+                <text x="320" y="160" text-anchor="middle" class="city-label">무주</text>
+                <!-- 장수 -->
+                <circle cx="310" cy="280" r="4" fill="currentColor" opacity="0.4"/>
+                <text x="310" y="300" text-anchor="middle" class="city-label">장수</text>
+                <!-- 고창 -->
+                <circle cx="100" cy="320" r="4" fill="currentColor" opacity="0.4"/>
+                <text x="100" y="340" text-anchor="middle" class="city-label">고창</text>
+                <!-- 부안 -->
+                <circle cx="90" cy="240" r="4" fill="currentColor" opacity="0.4"/>
+                <text x="90" y="260" text-anchor="middle" class="city-label">부안</text>
+                <!-- 순창 -->
+                <circle cx="220" cy="340" r="4" fill="currentColor" opacity="0.4"/>
+                <text x="220" y="360" text-anchor="middle" class="city-label">순창</text>
+                <!-- 임실 -->
+                <circle cx="250" cy="270" r="4" fill="currentColor" opacity="0.4"/>
+                <text x="250" y="290" text-anchor="middle" class="city-label">임실</text>
+            </g>
+            <!-- 새만금 표시 -->
+            <g class="saemangeum">
+                <path d="M70 140 Q50 180 70 220" stroke="currentColor" stroke-width="2" stroke-dasharray="3,3" opacity="0.3"/>
+                <text x="45" y="185" class="city-label" style="font-size: 8px;">새만금</text>
+            </g>
+            <!-- 장식 요소 -->
+            <circle cx="200" cy="200" r="80" stroke="currentColor" stroke-width="1" stroke-dasharray="2,4" opacity="0.1"/>
+            <circle cx="200" cy="200" r="120" stroke="currentColor" stroke-width="1" stroke-dasharray="2,4" opacity="0.08"/>
+        </svg>
+        
+        <div class="hero-content">
+            <div class="hero-badge animate-in" style="--delay: 1s">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                전북특별자치도 22개 학과
+            </div>
+            <h1 class="hero-title animate-in" style="--delay: 1.3s"><span>전북특별자치도</span> 지역특화<br>진로들을 탐구해봐요</h1>
+            <p class="hero-subtitle animate-in" style="--delay: 1.6s">
+                전북의 다양한 학과 정보를 일러스트와 함께 쉽고 재미있게 알아보세요.<br>
+                각 학과별 특징, 진로, 필요한 역량까지 한눈에 확인할 수 있습니다.
+            </p>
+            <div class="hero-cta animate-in" style="--delay: 1.9s">
+                <button class="btn-primary" onclick="openQuizModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    나에게 맞는 학과 찾기
+                </button>
+                <button class="btn-secondary" onclick="scrollToCards()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    전체 학과 보기
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="filter-section">
+        <div class="category-scroll" id="categoryScroll">
+            <button class="category-btn active" data-category="전체">전체</button>
+            <button class="category-btn" data-category="경영">경영</button>
+            <button class="category-btn" data-category="공학">공학</button>
+            <button class="category-btn" data-category="환경">환경</button>
+            <button class="category-btn" data-category="자연">자연</button>
+            <button class="category-btn" data-category="해양">해양</button>
+            <button class="category-btn" data-category="인문">인문</button>
+            <button class="category-btn" data-category="교육">교육</button>
+            <button class="category-btn" data-category="예술">예술</button>
+            <button class="category-btn" data-category="의료">의료</button>
+            <button class="category-btn" data-category="융합">융합</button>
+        </div>
+    </section>
+
+    <section class="cards-section" id="cardsSection">
+        <div class="cards-header">
+            <p class="cards-count">총 <strong id="cardCount">22</strong>개의 학과</p>
+            <div class="compare-hint">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                </svg>
+                학과를 선택하여 비교해보세요 (최대 3개)
+            </div>
+        </div>
+        <div class="cards-grid" id="cardsGrid"></div>
+        <div class="empty-state" id="emptyState">
+            <div class="empty-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+            </div>
+            <h3 class="empty-title">검색 결과가 없습니다</h3>
+            <p class="empty-text">다른 키워드로 검색해보세요</p>
+        </div>
+    </section>
+
+    <div class="compare-bar" id="compareBar">
+        <div class="compare-bar-items" id="compareBarItems"></div>
+        <button class="compare-bar-btn" id="compareBarBtn" onclick="openCompareModal()" disabled>비교하기</button>
+        <button class="compare-bar-clear" onclick="clearCompare()" title="초기화">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()">
+        <div class="modal-container" onclick="event.stopPropagation()">
+            <div class="scroll-progress" id="scrollProgress"></div>
+            <button class="modal-close" onclick="closeModal()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="modal-header">
+                <span class="modal-category" id="modalCategory"></span>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <p class="modal-subtitle" id="modalSubtitle"></p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-content" id="modalContent" onscroll="updateScrollProgress()">
+                    <div class="modal-media" id="modalMedia">
+                        <img src="" alt="" class="modal-image" id="modalImage">
+                    </div>
+                </div>
+                <div class="modal-sidebar" id="modalFooter"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="compareBackdrop" onclick="closeCompareModal()">
+        <div class="modal-container compare-modal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeCompareModal()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="compare-container" id="compareContainer"></div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="quizBackdrop" onclick="closeQuizModal()">
+        <div class="modal-container quiz-modal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeQuizModal()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="quiz-container" id="quizContainer"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-logo">Qmeet 전북진로</p>
+            <p class="footer-text">
+                전북특별자치도 학생들의 진로 탐색을 돕기 위해 제작되었습니다.<br>
+                각 학과별 일러스트는 해당 분야의 특성을 쉽게 이해할 수 있도록 구성되어 있습니다.
+            </p>
+            <div class="footer-company">
+                <p>© 2025 큐밋(Qmeet). All rights reserved.</p>
+                <p>문의: <a href="/cdn-cgi/l/email-protection#f6959399d8879b939382b6919b979f9ad895999b"><span class="__cf_email__" data-cfemail="c1a2a4aeefb0aca4a4b581a6aca0a8adefa2aeac">[email&#160;protected]</span></a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        const CDN_BASE = 'https://jinro.b-cdn.net';
+        const VIDEO_BASE = 'https://jinro.b-cdn.net/video';
+        const THUMB_BASE = 'https://jinro.b-cdn.net/Thumbnail';
+        
+        const departments = [
+            { id: 1, name: "창업경영과", category: "경영", description: "미래의 CEO를 꿈꾸는 비즈니스 리더", subtitle: "🌱 전북 창업생태계에서 꿈 피우는 비즈니스 아이콘", image: `${CDN_BASE}/1__2x.webp`, video: null, thumbnail: null, tags: ["리더십", "비즈니스", "창의성"], careers: ["창업가", "경영 컨설턴트", "마케터"], skills: ["기획력", "소통능력", "문제해결"] },
+            { id: 2, name: "도시계획학과", category: "공학", description: "미래 도시를 설계하는 도시계획가", subtitle: "🏙️ 새만금 신도시에 전북 도시들의 미래를 설계하는 도시계획가의 길", image: `${CDN_BASE}/2__2x.webp`, video: `${VIDEO_BASE}/%E1%84%83%E1%85%A9%E1%84%89%E1%85%B5%E1%84%80%E1%85%A8%E1%84%92%E1%85%AC%E1%86%A8%E1%84%92%E1%85%A1%E1%86%A8%E1%84%80%E1%85%AA.mp4`, thumbnail: `${THUMB_BASE}/Gemini_Generated_Image_arpdocarpdocarpd%20(3).png`, tags: ["분석", "설계", "공간"], careers: ["도시계획가", "공무원", "연구원"], skills: ["공간분석", "CAD", "정책이해"] },
+            { id: 3, name: "환경보건학과", category: "환경", description: "환경과 건강을 지키는 ESG 전문가", subtitle: "🌿 정읍 김명관 고택에서 시작하는 환경·건강·ESG", image: `${CDN_BASE}/3__2x.webp`, video: null, thumbnail: null, tags: ["환경", "건강", "분석"], careers: ["환경컨설턴트", "보건연구원", "ESG담당자"], skills: ["데이터분석", "환경법규", "보건학"] },
+            { id: 4, name: "대기과학과", category: "자연", description: "기상과 대기를 연구하는 과학자", subtitle: "🎈 전주 기상대에서 시작하는 대기과학 전문가의 길", image: `${CDN_BASE}/4__2x.webp`, video: `${VIDEO_BASE}/%E1%84%83%E1%85%A2%E1%84%80%E1%85%B5%E1%84%80%E1%85%AA%E1%84%92%E1%85%A1%E1%86%A8%E1%84%80%E1%85%AA.mp4`, thumbnail: `${THUMB_BASE}/Gemini_Generated_Image_arpdocarpdocarpd%20(2).png`, tags: ["과학", "연구", "자연"], careers: ["기상예보관", "연구원", "환경분석가"], skills: ["기상분석", "프로그래밍", "통계"] },
+            { id: 5, name: "항해학과", category: "해양", description: "바다 위의 전문가, 해양 리더", subtitle: "⚓ 군산 새만금에서 시작하는 미래 해양 리더의 길", image: `${CDN_BASE}/5__2x.webp`, video: `${VIDEO_BASE}/%E1%84%92%E1%85%A1%E1%86%BC%E1%84%92%E1%85%A2%E1%84%92%E1%85%A1%E1%86%A8%E1%84%80%E1%85%AA.mp4`, thumbnail: `${THUMB_BASE}/Gemini_Generated_Image_arpdocarpdocarpd%20(11).png`, tags: ["모험", "리더십", "해양"], careers: ["항해사", "선장", "해운회사"], skills: ["항해술", "리더십", "위기관리"] },
+            { id: 6, name: "에너지공학과", category: "공학", description: "미래 에너지를 개발하는 엔지니어", subtitle: "💡 전북 에너지밸리에서 시작하는 미래 에너지공학자의 길", image: `${CDN_BASE}/6__2x.webp`, video: `${VIDEO_BASE}/%E1%84%89%E1%85%B5%E1%86%AB%E1%84%8C%E1%85%A2%E1%84%89%E1%85%A2%E1%86%BC%20%E1%84%8B%E1%85%A6%E1%84%82%E1%85%A5%E1%84%8C%E1%85%B5%20%E1%84%8C%E1%85%A5%E1%86%AB%E1%84%86%E1%85%AE%E1%86%AB%E1%84%80%E1%85%A1.mp4`, thumbnail: `${THUMB_BASE}/Gemini_Generated_Image_arpdocarpdocarpd%20(6).png`, tags: ["기술", "환경", "혁신"], careers: ["에너지엔지니어", "연구원", "컨설턴트"], skills: ["공학설계", "신재생에너지", "데이터분석"] },
+            { id: 7, name: "교통공학과", category: "공학", description: "스마트 교통 시스템 전문가", subtitle: "🚗 전북에서 시작하는 미래 교통공학 전문가의 길", image: `${CDN_BASE}/7__2x.webp`, video: `${VIDEO_BASE}/%E1%84%80%E1%85%AD%E1%84%90%E1%85%A9%E1%86%BC%E1%84%80%E1%85%A9%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%80%E1%85%AA.mp4`, thumbnail: `${THUMB_BASE}/Gemini_Generated_Image_arpdocarpdocarpd.png`, tags: ["분석", "설계", "기술"], careers: ["교통엔지니어", "공무원", "연구원"], skills: ["교통분석", "시뮬레이션", "도시계획"] },
+            { id: 8, name: "지구환경과학과", category: "자연", description: "지구 환경 변화를 연구하는 과학자", subtitle: "🌍 전북에서 시작하는 지구 환경 변화 분석 전문가의 길", image: `${CDN_BASE}/8__2x.webp`, video: `${VIDEO_BASE}/%E1%84%8C%E1%85%B5%E1%84%8C%E1%85%B5%E1%86%AF%E1%84%92%E1%85%A1%E1%86%A8%E1%84%80%E1%85%AA.mp4`, thumbnail: `${THUMB_BASE}/Gemini_Generated_Image_arpdocarpdocarpd%20(8).png`, tags: ["과학", "환경", "연구"], careers: ["환경과학자", "연구원", "교수"], skills: ["과학분석", "현장조사", "논문작성"] },
+            { id: 9, name: "국제지역학과", category: "인문", description: "글로벌 지역 전문가의 꿈", subtitle: "🌐 전북에서 시작하는 글로벌 지역전문가의 길", image: `${CDN_BASE}/9__2x.webp`, video: `${VIDEO_BASE}/%E1%84%80%E1%85%AE%E1%86%A8%E1%84%8C%E1%85%A6%E1%84%8C%E1%85%B5%E1%84%8B%E1%85%A7%E1%86%A8%E1%84%92%E1%85%A1%E1%86%A8%E1%84%80%E1%85%AA.mp4`, thumbnail: `${THUMB_BASE}/Gemini_Generated_Image_arpdocarpdocarpd%20(1).png`, tags: ["글로벌", "언어", "문화"], careers: ["외교관", "국제기구", "통번역사"], skills: ["외국어", "문화이해", "협상력"] },
+            { id: 10, name: "역사교육과", category: "교육", description: "역사를 가르치는 미래 교육자", subtitle: "📜 전북의 역사 현장에서 시작하는 미래 역사교육자의 길", image: `${CDN_BASE}/10__2x.webp`, video: null, thumbnail: null, tags: ["교육", "인문", "소통"], careers: ["역사교사", "학예사", "연구원"], skills: ["교수법", "역사연구", "소통능력"] },
+            { id: 11, name: "식품공학과", category: "공학", description: "안전한 먹거리를 연구하는 전문가", subtitle: "🥗 전북 식품클러스터에서 시작하는 미래 식품공학자의 길", image: `${CDN_BASE}/11__2x.webp`, video: null, thumbnail: null, tags: ["과학", "연구", "건강"], careers: ["식품연구원", "품질관리사", "영양사"], skills: ["식품분석", "품질관리", "연구개발"] },
+            { id: 12, name: "문예창작학과", category: "예술", description: "글로 세상을 표현하는 작가", subtitle: "✏️ 전북의 문학 정신에서 시작되는 미래 작가의 길", image: `${CDN_BASE}/12__2x.webp`, video: null, thumbnail: null, tags: ["창의성", "글쓰기", "표현"], careers: ["작가", "시나리오작가", "편집자"], skills: ["창작능력", "스토리텔링", "문학이해"] },
+            { id: 13, name: "산림자원학과", category: "환경", description: "산림과 자연을 지키는 전문가", subtitle: "🌲 전북의 푸른 숲에서 시작하는 미래 산림자원 전문가의 길", image: `${CDN_BASE}/13__2x.webp`, video: `${VIDEO_BASE}/%E1%84%8B%E1%85%B5%E1%86%B7%E1%84%89%E1%85%A1%E1%86%AB%E1%84%80%E1%85%A9%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%80%E1%85%AA.mp4`, thumbnail: `${THUMB_BASE}/Gemini_Generated_Image_arpdocarpdocarpd%20(7).png`, tags: ["자연", "환경", "현장"], careers: ["산림청공무원", "연구원", "조경사"], skills: ["산림관리", "생태학", "현장조사"] },
+            { id: 14, name: "조경학과", category: "환경", description: "아름다운 경관을 설계하는 디자이너", subtitle: "🌸 백제 궁남지에서 전북의 미래 경관을 설계하는 조경 전문가의 길", image: `${CDN_BASE}/14__2x.webp`, video: null, thumbnail: null, tags: ["디자인", "자연", "창의성"], careers: ["조경설계사", "공원관리자", "환경디자이너"], skills: ["조경설계", "CAD", "식물학"] },
+            { id: 15, name: "지리학과", category: "자연", description: "지형과 공간을 연구하는 학자", subtitle: "🗺️ 전북의 지형과 사람의 이야기를 연구하는 지리학자의 길", image: `${CDN_BASE}/15__2x.webp`, video: null, thumbnail: null, tags: ["분석", "연구", "공간"], careers: ["GIS전문가", "도시연구원", "교수"], skills: ["GIS", "공간분석", "지도제작"] },
+            { id: 16, name: "의용공학과", category: "의료", description: "의료기기를 개발하는 엔지니어", subtitle: "🏥 전북 바이오·헬스 현장에서 시작하는 의용공학 전문가의 길", image: `${CDN_BASE}/16__2x.webp`, video: null, thumbnail: null, tags: ["기술", "의료", "혁신"], careers: ["의공학자", "의료기기개발자", "연구원"], skills: ["의공학", "프로그래밍", "의학지식"] },
+            { id: 17, name: "자율전공학과", category: "융합", description: "나만의 커리어를 설계하는 학과", subtitle: "🎯 전북에서 나만의 미래를 설계하는 자율전공학부의 길", image: `${CDN_BASE}/17__2x.webp`, video: null, thumbnail: null, tags: ["융합", "자율", "창의성"], careers: ["다양한 분야", "창업가", "컨설턴트"], skills: ["자기주도학습", "융합사고", "기획력"] },
+            { id: 18, name: "패션디자인과", category: "예술", description: "트렌드를 이끄는 패션 디자이너", subtitle: "👗 전북의 문화감성에서 시작하는 미래 패션디자이너의 길", image: `${CDN_BASE}/18__2x.webp`, video: null, thumbnail: null, tags: ["디자인", "창의성", "트렌드"], careers: ["패션디자이너", "스타일리스트", "MD"], skills: ["디자인", "트렌드분석", "봉제기술"] },
+            { id: 19, name: "세무학과", category: "경영", description: "세금 전문가로 성장하는 길", subtitle: "💼 전북에서 시작하는 미래 세무 회계 전문가의 길", image: `${CDN_BASE}/19__2x.webp`, video: null, thumbnail: null, tags: ["분석", "수리", "비즈니스"], careers: ["세무사", "회계사", "재무담당자"], skills: ["세법", "회계", "분석력"] },
+            { id: 20, name: "식물자원학과", category: "자연", description: "식물 자원을 연구하는 전문가", subtitle: "🌱 전북 농생명 중심지에서 시작하는 식물자원 전문가의 길", image: `${CDN_BASE}/20__2x.webp`, video: null, thumbnail: null, tags: ["자연", "연구", "환경"], careers: ["식물연구원", "종묘회사", "농업기술자"], skills: ["식물학", "유전학", "현장연구"] },
+            { id: 21, name: "디지털 큐레이터", category: "융합", description: "디지털 콘텐츠를 기획하고 관리하는 전문가", subtitle: "🖼️ 전북에서 시작하는 디지털 문화유산 큐레이터의 길", image: `${THUMB_BASE}/Gemini_Generated_Image_arpdocarpdocarpd%20(5).png`, video: `${VIDEO_BASE}/%E1%84%83%E1%85%B5%E1%84%8C%E1%85%B5%E1%84%90%E1%85%A5%E1%86%AF%20%E1%84%8F%E1%85%B2%E1%84%85%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5.mp4`, thumbnail: `${THUMB_BASE}/Gemini_Generated_Image_arpdocarpdocarpd%20(5).png`, tags: ["디지털", "문화", "기획"], careers: ["디지털큐레이터", "콘텐츠기획자", "문화재관리사"], skills: ["디지털미디어", "콘텐츠기획", "문화이해"] },
+            { id: 22, name: "토목공학과", category: "공학", description: "도로, 교량, 댐 등 사회기반시설을 설계하는 엔지니어", subtitle: "🏗️ 전북에서 시작하는 미래 토목공학 전문가의 길", image: `${THUMB_BASE}/Gemini_Generated_Image_arpdocarpdocarpd%20(10).png`, video: `${VIDEO_BASE}/%E1%84%90%E1%85%A9%E1%84%86%E1%85%A9%E1%86%A8%E1%84%80%E1%85%A9%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%80%E1%85%AA.mp4`, thumbnail: `${THUMB_BASE}/Gemini_Generated_Image_arpdocarpdocarpd%20(10).png`, tags: ["설계", "건설", "기술"], careers: ["토목엔지니어", "건설회사", "공무원"], skills: ["구조설계", "CAD", "현장관리"] },
+        ];
+
+        const quizQuestions = [
+            { question: "주말에 가장 하고 싶은 활동은?", options: [
+                { text: "친구들과 새로운 프로젝트 기획하기", icon: "💡", scores: { 리더십: 2, 창의성: 1, 비즈니스: 1 } },
+                { text: "자연 속에서 산책하거나 캠핑하기", icon: "🏕️", scores: { 자연: 2, 환경: 1, 현장: 1 } },
+                { text: "집에서 책 읽거나 글쓰기", icon: "📚", scores: { 인문: 2, 글쓰기: 1, 연구: 1 } },
+                { text: "새로운 기기나 앱 사용해보기", icon: "📱", scores: { 기술: 2, 혁신: 1, 분석: 1 } }
+            ]},
+            { question: "문제를 해결할 때 나의 스타일은?", options: [
+                { text: "데이터를 분석하고 논리적으로 접근", icon: "📊", scores: { 분석: 2, 수리: 1, 연구: 1 } },
+                { text: "창의적이고 새로운 방법을 시도", icon: "🎨", scores: { 창의성: 2, 디자인: 1, 표현: 1 } },
+                { text: "팀원들과 함께 논의하며 해결", icon: "👥", scores: { 소통: 2, 리더십: 1, 교육: 1 } },
+                { text: "직접 현장에서 실험하고 경험", icon: "🔬", scores: { 현장: 2, 과학: 1, 연구: 1 } }
+            ]},
+            { question: "어떤 수업이 가장 재미있나요?", options: [
+                { text: "수학, 과학 실험", icon: "🧪", scores: { 과학: 2, 수리: 1, 연구: 1 } },
+                { text: "국어, 역사, 사회", icon: "📖", scores: { 인문: 2, 글쓰기: 1, 문화: 1 } },
+                { text: "미술, 음악, 체육", icon: "🎭", scores: { 창의성: 2, 표현: 1, 디자인: 1 } },
+                { text: "기술, 정보, 실습", icon: "💻", scores: { 기술: 2, 혁신: 1, 분석: 1 } }
+            ]},
+            { question: "10년 후 나의 모습으로 가장 끌리는 것은?", options: [
+                { text: "회사를 운영하는 CEO", icon: "🏢", scores: { 비즈니스: 2, 리더십: 2 } },
+                { text: "연구소에서 새로운 발견을 하는 연구원", icon: "🔬", scores: { 연구: 2, 과학: 2 } },
+                { text: "사람들을 가르치고 돕는 교육자", icon: "👨‍🏫", scores: { 교육: 2, 소통: 2 } },
+                { text: "작품을 만들어내는 창작자", icon: "✨", scores: { 창의성: 2, 표현: 2 } }
+            ]},
+            { question: "가장 중요하게 생각하는 가치는?", options: [
+                { text: "환경과 지구를 지키는 것", icon: "🌍", scores: { 환경: 2, 자연: 1, 건강: 1 } },
+                { text: "새로운 기술로 세상을 바꾸는 것", icon: "🚀", scores: { 기술: 2, 혁신: 1 } },
+                { text: "사람들의 삶을 풍요롭게 하는 것", icon: "❤️", scores: { 의료: 1, 건강: 1, 소통: 2 } },
+                { text: "아름다움과 문화를 전파하는 것", icon: "🎨", scores: { 디자인: 2, 문화: 1, 표현: 1 } }
+            ]},
+            { question: "새로운 것을 배울 때 선호하는 방식은?", options: [
+                { text: "혼자서 깊이 있게 탐구하기", icon: "🔍", scores: { 연구: 2, 분석: 1 } },
+                { text: "실습하고 직접 만들어보기", icon: "🛠️", scores: { 현장: 2, 기술: 1 } },
+                { text: "다른 사람들과 토론하며 배우기", icon: "💬", scores: { 소통: 2, 교육: 1 } },
+                { text: "영상이나 시각 자료로 배우기", icon: "🎬", scores: { 표현: 2, 창의성: 1 } }
+            ]},
+            { question: "스트레스를 받을 때 주로 어떻게 해소하나요?", options: [
+                { text: "운동하거나 야외 활동하기", icon: "🏃", scores: { 현장: 1, 자연: 2, 건강: 1 } },
+                { text: "음악 듣거나 그림 그리기", icon: "🎵", scores: { 창의성: 2, 표현: 1 } },
+                { text: "친구들과 이야기 나누기", icon: "☕", scores: { 소통: 2, 문화: 1 } },
+                { text: "게임하거나 새로운 것 배우기", icon: "🎮", scores: { 기술: 1, 혁신: 1, 분석: 1 } }
+            ]},
+            { question: "단체 활동에서 나의 역할은?", options: [
+                { text: "전체를 이끄는 리더", icon: "👑", scores: { 리더십: 2, 비즈니스: 1 } },
+                { text: "아이디어를 내는 기획자", icon: "💡", scores: { 창의성: 2, 혁신: 1 } },
+                { text: "꼼꼼하게 실행하는 실행자", icon: "✅", scores: { 분석: 2, 연구: 1 } },
+                { text: "분위기를 만드는 조율자", icon: "🤝", scores: { 소통: 2, 교육: 1 } }
+            ]}
+        ];
+
+        const personalityTypes = {
+            "분석형 탐구자": { keywords: ["분석", "연구", "수리", "과학"], description: "논리적이고 체계적인 사고를 가진 당신! 데이터를 분석하고 깊이 있는 연구를 통해 문제를 해결하는 것을 좋아합니다.", departments: [4, 8, 11, 15, 19] },
+            "창의적 예술가": { keywords: ["창의성", "표현", "디자인", "글쓰기"], description: "창의력이 넘치고 자신만의 방식으로 세상을 표현하는 당신! 예술적 감각과 독창적인 아이디어가 강점입니다.", departments: [12, 14, 18, 17] },
+            "리더형 기획자": { keywords: ["리더십", "비즈니스", "혁신", "기술"], description: "사람들을 이끌고 새로운 가치를 창출하는 당신! 도전을 즐기고 비전을 실현하는 능력이 뛰어납니다.", departments: [1, 6, 7, 16] },
+            "따뜻한 소통가": { keywords: ["소통", "교육", "문화", "건강"], description: "사람들과 교류하고 돕는 것을 좋아하는 당신! 따뜻한 마음과 소통 능력으로 주변을 밝게 만듭니다.", departments: [9, 10, 5] },
+            "자연친화 탐험가": { keywords: ["자연", "환경", "현장", "해양"], description: "자연을 사랑하고 직접 경험하며 배우는 것을 즐기는 당신! 환경과 생태에 대한 관심이 깊습니다.", departments: [3, 13, 20, 2] }
+        };
+
+        let currentCategory = '전체';
+        let searchTerm = '';
+        let compareList = [];
+        let currentDeptId = null;
+        let quizState = { currentQuestion: -1, answers: [], scores: {} };
+
+        const cardsGrid = document.getElementById('cardsGrid');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const searchInput = document.getElementById('searchInput');
+        const cardCount = document.getElementById('cardCount');
+        const emptyState = document.getElementById('emptyState');
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const modalCategory = document.getElementById('modalCategory');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSubtitle = document.getElementById('modalSubtitle');
+        const modalImage = document.getElementById('modalImage');
+        const modalContent = document.getElementById('modalContent');
+        const modalFooter = document.getElementById('modalFooter');
+        const scrollProgress = document.getElementById('scrollProgress');
+        const quizBackdrop = document.getElementById('quizBackdrop');
+        const quizContainer = document.getElementById('quizContainer');
+        const compareBar = document.getElementById('compareBar');
+        const compareBarItems = document.getElementById('compareBarItems');
+        const compareBarBtn = document.getElementById('compareBarBtn');
+        const compareBackdrop = document.getElementById('compareBackdrop');
+        const compareContainer = document.getElementById('compareContainer');
+        const toast = document.getElementById('toast');
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+            else if (prefersDark) document.documentElement.setAttribute('data-theme', 'dark');
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        function showToast(message, icon = '✓') {
+            toast.innerHTML = `<span>${icon}</span> ${message}`;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function renderCards() {
+            cardsGrid.innerHTML = departments.map((dept, index) => `
+                <div class="card ${compareList.includes(dept.id) ? 'selected-for-compare' : ''}" data-category="${dept.category}" data-name="${dept.name}" data-id="${dept.id}" style="animation-delay: ${Math.min(index * 0.05, 0.5)}s">
+                    <div class="compare-badge">${compareList.indexOf(dept.id) + 1}</div>
+                    ${dept.video ? `<div class="video-available-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        영상
+                    </div>` : ''}
+                    <div class="card-image-wrapper">
+                        <img src="${dept.image}" alt="${dept.name}" class="card-image loading" onload="this.classList.remove('loading')">
+                        <div class="card-overlay">
+                            <div class="card-actions">
+                                <button class="card-action-btn" onclick="event.stopPropagation(); openModal(${dept.id})">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                    상세
+                                </button>
+                                <button class="card-action-btn compare-btn ${compareList.includes(dept.id) ? 'active' : ''}" onclick="event.stopPropagation(); toggleCompare(${dept.id})">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        ${compareList.includes(dept.id) ? '<polyline points="20 6 9 17 4 12"></polyline>' : '<line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>'}
+                                    </svg>
+                                    ${compareList.includes(dept.id) ? '선택됨' : '비교'}
+                                </button>
+                                <button class="card-action-btn" onclick="event.stopPropagation(); shareDept(${dept.id}, 'copy')">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                                    공유
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">${dept.category}</span>
+                        <h3 class="card-title">${dept.name}</h3>
+                        <p class="card-subtitle">${dept.subtitle}</p>
+                        <p class="card-description">${dept.description}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (!e.target.closest('.card-action-btn')) openModal(parseInt(card.dataset.id));
+                });
+            });
+        }
+
+        function filterCards() {
+            const cards = document.querySelectorAll('.card');
+            let visibleCount = 0;
+            cards.forEach(card => {
+                const matchCategory = currentCategory === '전체' || card.dataset.category === currentCategory;
+                const matchSearch = card.dataset.name.toLowerCase().includes(searchTerm.toLowerCase());
+                if (matchCategory && matchSearch) { card.classList.remove('hidden'); visibleCount++; }
+                else card.classList.add('hidden');
+            });
+            cardCount.textContent = visibleCount;
+            emptyState.classList.toggle('active', visibleCount === 0);
+            cardsGrid.style.display = visibleCount === 0 ? 'none' : 'grid';
+        }
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.dataset.category;
+                filterCards();
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => { searchTerm = e.target.value; filterCards(); });
+
+        function toggleCompare(id) {
+            if (compareList.includes(id)) compareList = compareList.filter(i => i !== id);
+            else {
+                if (compareList.length >= 3) { showToast('최대 3개까지 비교할 수 있습니다', '⚠️'); return; }
+                compareList.push(id);
+            }
+            updateCompareUI();
+            renderCards();
+            filterCards();
+        }
+
+        function updateCompareUI() {
+            compareBar.classList.toggle('active', compareList.length > 0);
+            let itemsHTML = '';
+            for (let i = 0; i < 3; i++) {
+                if (compareList[i]) {
+                    const dept = departments.find(d => d.id === compareList[i]);
+                    itemsHTML += `<div class="compare-bar-item"><img src="${dept.image}" alt="${dept.name}"><span class="compare-bar-item-name">${dept.name}</span><button class="compare-bar-item-remove" onclick="toggleCompare(${dept.id})"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></div>`;
+                } else {
+                    itemsHTML += `<div class="compare-bar-placeholder">+ 학과 선택</div>`;
+                }
+            }
+            compareBarItems.innerHTML = itemsHTML;
+            compareBarBtn.disabled = compareList.length < 2;
+        }
+
+        function clearCompare() { compareList = []; updateCompareUI(); renderCards(); filterCards(); }
+
+        function openCompareModal() {
+            if (compareList.length < 2) return;
+            const selectedDepts = compareList.map(id => departments.find(d => d.id === id));
+            compareContainer.innerHTML = `
+                <div class="compare-header"><h2 class="compare-title">학과 비교</h2><p class="compare-subtitle">${selectedDepts.map(d => d.name).join(' vs ')}</p></div>
+                <div class="compare-grid">${selectedDepts.map(dept => `
+                    <div class="compare-column">
+                        <div class="compare-column-header"><img src="${dept.image}" alt="${dept.name}" class="compare-column-image"></div>
+                        <div class="compare-column-info"><span class="compare-column-category">${dept.category}</span><h3 class="compare-column-name">${dept.name}</h3></div>
+                        <div class="compare-column-body">
+                            <div class="compare-item"><div class="compare-item-label">설명</div><div class="compare-item-value">${dept.description}</div></div>
+                            <div class="compare-item"><div class="compare-item-label">관련 진로</div><div class="compare-item-value">${dept.careers.join(', ')}</div></div>
+                            <div class="compare-item"><div class="compare-item-label">필요 역량</div><div class="compare-item-value">${dept.skills.join(', ')}</div></div>
+                            <div class="compare-item"><div class="compare-item-label">키워드</div><div class="compare-tags">${dept.tags.map(tag => `<span class="compare-tag">${tag}</span>`).join('')}</div></div>
+                            <button class="compare-view-btn" onclick="closeCompareModal(); setTimeout(() => openModal(${dept.id}), 300);">자세히 보기</button>
+                        </div>
+                    </div>
+                `).join('')}</div>`;
+            compareBackdrop.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCompareModal() { compareBackdrop.classList.remove('active'); document.body.style.overflow = 'auto'; }
+
+        function getShareUrl(deptId) {
+            return `${window.location.origin}${window.location.pathname}?dept=${deptId}`;
+        }
+
+        function shareDept(deptId, platform) {
+            const dept = departments.find(d => d.id === deptId);
+            const url = getShareUrl(deptId);
+            const text = `${dept.name} - ${dept.description}`;
+            
+            switch(platform) {
+                case 'twitter':
+                    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank', 'width=600,height=400');
+                    break;
+                case 'copy':
+                    navigator.clipboard.writeText(url);
+                    showToast('링크가 복사되었습니다!', '📋');
+                    break;
+            }
+        }
+
+        function getRelatedDepts(deptId) {
+            const dept = departments.find(d => d.id === deptId);
+            const sameCategoryDepts = departments.filter(d => d.id !== deptId && d.category === dept.category);
+            const relatedByTags = departments.filter(d => d.id !== deptId && d.category !== dept.category && d.tags.some(tag => dept.tags.includes(tag)));
+            const related = [...sameCategoryDepts, ...relatedByTags].slice(0, 5);
+            return related.length > 0 ? related : departments.filter(d => d.id !== deptId).slice(0, 3);
+        }
+
+        function openModal(id) {
+            const dept = departments.find(d => d.id === id);
+            if (!dept) return;
+            
+            currentDeptId = id;
+            modalCategory.textContent = dept.category;
+            modalTitle.textContent = dept.name;
+            modalSubtitle.textContent = dept.subtitle;
+            
+            const modalMedia = document.getElementById('modalMedia');
+            const videoPoster = dept.thumbnail || dept.image;
+            
+            // 이미지와 비디오 모두 있는 경우 탭 UI 표시
+            if (dept.image && dept.video) {
+                modalMedia.innerHTML = `
+                    <div class="media-tabs">
+                        <button class="media-tab active" onclick="switchMediaTab('image', ${id})">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                            일러스트
+                        </button>
+                        <button class="media-tab" onclick="switchMediaTab('video', ${id})">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            영상 보기
+                        </button>
+                    </div>
+                    <div class="media-content active" id="imageContent">
+                        <img src="${dept.image}" alt="${dept.name}" class="modal-image">
+                    </div>
+                    <div class="media-content" id="videoContent">
+                        <div class="modal-video-container">
+                            <div class="video-badge">
+                                <svg width="8" height="8" viewBox="0 0 24 24" fill="#ef4444"><circle cx="12" cy="12" r="10"></circle></svg>
+                                영상 콘텐츠
+                            </div>
+                            <video class="modal-video" controls preload="metadata" poster="${videoPoster}">
+                                <source src="${dept.video}" type="video/mp4">
+                                브라우저가 비디오를 지원하지 않습니다.
+                            </video>
+                        </div>
+                    </div>
+                `;
+            } else if (dept.video) {
+                // 비디오만 있는 경우 (또는 썸네일=이미지인 경우)
+                modalMedia.innerHTML = `
+                    <div class="modal-video-container">
+                        <div class="video-badge">
+                            <svg width="8" height="8" viewBox="0 0 24 24" fill="#ef4444"><circle cx="12" cy="12" r="10"></circle></svg>
+                            영상 콘텐츠
+                        </div>
+                        <video class="modal-video" controls preload="metadata" poster="${videoPoster}">
+                            <source src="${dept.video}" type="video/mp4">
+                            브라우저가 비디오를 지원하지 않습니다.
+                        </video>
+                    </div>
+                `;
+            } else {
+                modalMedia.innerHTML = `<img src="${dept.image}" alt="${dept.name}" class="modal-image">`;
+            }
+            
+            const relatedDepts = getRelatedDepts(id);
+            
+            modalFooter.innerHTML = `
+                <div class="modal-section-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    이 학과에 관심 있다면?
+                </div>
+                <div class="related-departments">
+                    ${relatedDepts.map(d => `
+                        <div class="related-card" onclick="closeModal(); setTimeout(() => openModal(${d.id}), 300);">
+                            <img src="${d.image}" alt="${d.name}" class="related-card-image">
+                            <div class="related-card-info">
+                                <div class="related-card-category">${d.category}</div>
+                                <div class="related-card-name">${d.name}</div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            modalBackdrop.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            scrollProgress.style.width = '0%';
+            modalContent.scrollTop = 0;
+        }
+        
+        function switchMediaTab(type, deptId) {
+            const tabs = document.querySelectorAll('.media-tab');
+            const imageContent = document.getElementById('imageContent');
+            const videoContent = document.getElementById('videoContent');
+            const video = videoContent?.querySelector('video');
+            
+            tabs.forEach((tab, index) => {
+                if ((type === 'image' && index === 0) || (type === 'video' && index === 1)) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            
+            if (type === 'image') {
+                imageContent.classList.add('active');
+                videoContent.classList.remove('active');
+                if (video) video.pause();
+            } else {
+                imageContent.classList.remove('active');
+                videoContent.classList.add('active');
+            }
+        }
+
+        function closeModal() { 
+            const video = document.querySelector('.modal-video');
+            if (video) video.pause();
+            modalBackdrop.classList.remove('active'); 
+            document.body.style.overflow = 'auto'; 
+            currentDeptId = null; 
+        }
+
+        function updateScrollProgress() {
+            const { scrollTop, scrollHeight, clientHeight } = modalContent;
+            scrollProgress.style.width = `${Math.min((scrollTop / (scrollHeight - clientHeight)) * 100, 100)}%`;
+        }
+
+        function openQuizModal() {
+            quizState = { currentQuestion: -1, answers: [], scores: {} };
+            renderQuizStart();
+            quizBackdrop.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuizModal() { quizBackdrop.classList.remove('active'); document.body.style.overflow = 'auto'; }
+
+        function renderQuizStart() {
+            quizContainer.innerHTML = `
+                <div class="quiz-header">
+                    <div class="quiz-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div>
+                    <h2 class="quiz-title">진로 적성 테스트</h2>
+                    <p class="quiz-subtitle">나에게 맞는 학과를 찾아보세요!</p>
+                </div>
+                <div class="quiz-start">
+                    <div class="quiz-start-features">
+                        <div class="feature-item"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div><span class="feature-text">약 2분 소요, 총 ${quizQuestions.length}개의 질문</span></div>
+                        <div class="feature-item"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div><span class="feature-text">나의 성향과 적성을 분석해요</span></div>
+                        <div class="feature-item"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div><span class="feature-text">맞춤 학과 3개를 추천해 드려요</span></div>
+                    </div>
+                    <button class="quiz-start-btn" onclick="startQuiz()">테스트 시작하기 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+                </div>`;
+        }
+
+        function startQuiz() { quizState.currentQuestion = 0; renderQuizQuestion(); }
+
+        function renderQuizQuestion() {
+            const q = quizQuestions[quizState.currentQuestion];
+            const progress = ((quizState.currentQuestion + 1) / quizQuestions.length) * 100;
+            const selectedOption = quizState.answers[quizState.currentQuestion];
+            quizContainer.innerHTML = `
+                <div class="quiz-progress"><div class="progress-info"><span>질문 ${quizState.currentQuestion + 1} / ${quizQuestions.length}</span><span>${Math.round(progress)}%</span></div><div class="progress-bar"><div class="progress-fill" style="width: ${progress}%"></div></div></div>
+                <div class="quiz-question"><span class="question-number">Q${quizState.currentQuestion + 1}</span><h3 class="question-text">${q.question}</h3></div>
+                <div class="quiz-options">${q.options.map((opt, i) => `<button class="option-btn ${selectedOption === i ? 'selected' : ''}" onclick="selectOption(${i})"><div class="option-icon">${opt.icon}</div><span class="option-text">${opt.text}</span></button>`).join('')}</div>
+                <div class="quiz-nav"><button class="quiz-nav-btn prev" onclick="prevQuestion()" ${quizState.currentQuestion === 0 ? 'disabled' : ''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg> 이전</button><button class="quiz-nav-btn next" onclick="nextQuestion()" ${selectedOption === undefined ? 'disabled' : ''}>${quizState.currentQuestion === quizQuestions.length - 1 ? '결과 보기' : '다음'} <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button></div>`;
+        }
+
+        function selectOption(optionIndex) {
+            quizState.answers[quizState.currentQuestion] = optionIndex;
+            const q = quizQuestions[quizState.currentQuestion];
+            const selectedScores = q.options[optionIndex].scores;
+            for (const [key, value] of Object.entries(selectedScores)) quizState.scores[key] = (quizState.scores[key] || 0) + value;
+            renderQuizQuestion();
+        }
+
+        function prevQuestion() {
+            if (quizState.currentQuestion > 0) {
+                const prevQ = quizQuestions[quizState.currentQuestion];
+                const prevAnswer = quizState.answers[quizState.currentQuestion];
+                if (prevAnswer !== undefined) {
+                    const prevScores = prevQ.options[prevAnswer].scores;
+                    for (const [key, value] of Object.entries(prevScores)) quizState.scores[key] = (quizState.scores[key] || 0) - value;
+                }
+                quizState.currentQuestion--;
+                renderQuizQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (quizState.answers[quizState.currentQuestion] === undefined) return;
+            if (quizState.currentQuestion < quizQuestions.length - 1) { quizState.currentQuestion++; renderQuizQuestion(); }
+            else showQuizResult();
+        }
+
+        function showQuizResult() {
+            const sortedScores = Object.entries(quizState.scores).sort((a, b) => b[1] - a[1]);
+            const topKeywords = sortedScores.slice(0, 4).map(s => s[0]);
+            let matchedType = null, maxMatch = 0;
+            for (const [typeName, typeData] of Object.entries(personalityTypes)) {
+                const matchCount = typeData.keywords.filter(k => topKeywords.includes(k)).length;
+                if (matchCount > maxMatch) { maxMatch = matchCount; matchedType = { name: typeName, ...typeData }; }
+            }
+            const recommendedDepts = matchedType.departments.slice(0, 3).map(id => departments.find(d => d.id === id));
+            quizContainer.innerHTML = `
+                <div class="quiz-result">
+                    <div class="result-header">
+                        <div class="result-icon"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+                        <h2 class="result-title">테스트 완료!</h2>
+                        <div class="result-type">${matchedType.name}</div>
+                        <p class="result-description">${matchedType.description}</p>
+                    </div>
+                    <div class="recommended-section">
+                        <h3 class="recommended-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> 추천 학과 TOP 3</h3>
+                        <div class="recommended-cards">${recommendedDepts.map((dept, i) => `<div class="recommended-card" onclick="closeQuizModal(); setTimeout(() => openModal(${dept.id}), 300);"><img src="${dept.image}" alt="${dept.name}" class="recommended-card-image"><div class="recommended-card-info"><div class="recommended-card-category">${i + 1}위 · ${dept.category}</div><div class="recommended-card-name">${dept.name}</div></div><div class="recommended-card-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></div></div>`).join('')}</div>
+                    </div>
+                    <div class="result-actions">
+                        <button class="result-btn retry" onclick="openQuizModal()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 2v6h6M21.5 22v-6h-6"></path><path d="M22 11.5A10 10 0 0 0 3.2 7.2M2 12.5a10 10 0 0 0 18.8 4.2"></path></svg> 다시 테스트</button>
+                        <button class="result-btn share" onclick="shareQuizResult('${matchedType.name}')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> 결과 공유</button>
+                    </div>
+                </div>`;
+        }
+
+        function shareQuizResult(typeName) {
+            const text = `진로 적성 테스트 결과: ${typeName}! 🎓\n나에게 맞는 학과를 찾아보세요!`;
+            if (navigator.share) navigator.share({ title: '진로 적성 테스트 결과', text: text, url: window.location.href });
+            else { navigator.clipboard.writeText(text + '\n' + window.location.href); showToast('결과가 클립보드에 복사되었습니다!', '📋'); }
+        }
+
+        function showHome() {}
+        function scrollToCards() { document.getElementById('cardsSection').scrollIntoView({ behavior: 'smooth' }); }
+
+        function checkUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            const deptId = params.get('dept');
+            if (deptId) setTimeout(() => openModal(parseInt(deptId)), 500);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') { closeModal(); closeQuizModal(); closeCompareModal(); }
+        });
+
+        initTheme();
+        renderCards();
+        updateCompareUI();
+        checkUrlParams();
+    </script>
+</body>
+</html>
